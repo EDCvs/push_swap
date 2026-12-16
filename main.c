@@ -1,60 +1,88 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-static void print_stack(t_stack_info *stack)
+static void	print_stack(t_stack_info *stack, char name)
 {
-    t_node *current;
+	t_node	*current;
 
-    current = stack->head;
-    printf("Stack A: \n");
-    while (current)
-    {
-        printf("%zd \n", current->value);
-        current = current->next;
-    }
-    printf("\nStack size: %zu\n", stack->list_size);
-    if (stack->head)
-    {
-        printf("Head: %zd\n", stack->head->value);
-        printf("Tail: %zd\n", stack->tail->value);
-    }
-
+	current = stack->head;
+	printf("\nStack %c: \n", name);
+	while (current)
+	{
+		printf("%zd \n", current->value);
+		current = current->next;
+	}
+	printf("\nStack size: %zu\n", stack->list_size);
+	if (stack->head)
+	{
+		printf("Head: %zd\n", stack->head->value);
+		printf("Tail: %zd\n", stack->tail->value);
+	}
 }
 
-int main(int argc, char *argv[])
+// int	main(int argc, char **argv)
+// {
+// 	t_stack_info	stack_a;
+// 	t_stack_info stack_b;
+
+// 	// t_args arguments;
+// 	// t_algorithm algo;
+// 	// // Parse arguments
+// 	// parse_arguments(&arguments);
+// 	// // Select algorithm
+// 	// select_algorithm(&arguments, &algo);
+// 	// // Sort
+// 	// push_swap(&arguments, &algo);
+// 	// // print bench
+// 	// // ....
+// 	if (argc < 2)
+// 		return (0);
+// 	stack_init(&stack_a);
+// 	stack_init(&stack_b);
+// 	if (!parse_args(argc, argv, &stack_a))
+// 	{
+// 		stack_clear(&stack_a);
+// 		printf("Error\n");
+// 		return (1);
+// 	}
+// 	print_stack(&stack_a, 'A');
+// 	print_stack(&stack_b, 'B');
+// 	stack_clear(&stack_a);
+// 	return (0);
+// }
+
+int	main(int argc, char **argv)
 {
-    // t_args arguments;
-    // t_algorithm algo;
-    // // Parse arguments
-    // parse_arguments(&arguments);
+	t_stack_info	stack_a;
+	t_stack_info	stack_b;
 
-    // // Select algorithm
-    // select_algorithm(&arguments, &algo);
+	if (argc < 2)
+		return (0);
+	stack_init(&stack_a);
+	if (!parse_args(argc, argv, &stack_a))
+	{
+		stack_clear(&stack_a);
+		write(2, "Error\n", 6);
+		return (1);
+	}
+	print_stack(&stack_a, 'A');
 
-    // // Sort
-    // push_swap(&arguments, &algo);
+	stack_init(&stack_b);
+	stack_add_back(&stack_b, create_node(8));
+	stack_add_back(&stack_b, create_node(4));
+	stack_add_back(&stack_b, create_node(5));
 
-    // // print bench
-    // // ....
+	print_stack(&stack_a, 'A');
+	print_stack(&stack_b, 'B');
 
-    t_stack_info stack_a;
-    t_node *node;
-    int i;
+	ss(&stack_a, &stack_b);
 
-    stack_init(&stack_a);
-    i = 1;
-    while (i < argc)
-    {
-        node = create_node(atoi(argv[i]));
-        if (!node)
-        {
-            stack_clear(&stack_a);
-            return (1);
-        }
-        stack_add_back(&stack_a, node);
-        i++;
-    }
-    print_stack(&stack_a);
-    stack_clear(&stack_a);
-    return (0);
+	print_stack(&stack_a, 'A');
+	print_stack(&stack_b, 'B');
+
+	stack_clear(&stack_b);
+
+	print_stack(&stack_a, 'A');
+	stack_clear(&stack_a);
+	return (0);
 }
