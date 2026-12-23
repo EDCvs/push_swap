@@ -4,8 +4,8 @@
 
 ## Description
 
-Push_swap sorts a list of distinct integers using two stacks and the eleven
-operations allowed by the subject. It prints an operation sequence to standard
+Push_swap sorts a list of distinct integers using two stacks, A and B, and eleven
+operations. It prints an operation sequence to standard
 output; the smallest value must finish at the top of stack A, and stack B must
 be empty. Input values may be positive or negative.
 
@@ -385,10 +385,6 @@ while the explicit flags force their named strategy.
 - The C Programming Language, Brian W. Kernighan and Dennis M. Ritchie.
 - The system manual pages for `write`, `malloc`, and `free`.
 
-AI assistance was used to review the subject, help implement and organize the
-stack operations and four strategy modes, and prepare test cases and this
-documentation. The learners must review the implementation and be able to
-explain every algorithm during evaluation.
 
 ### AI usage
 
