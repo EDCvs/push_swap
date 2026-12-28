@@ -6,7 +6,7 @@
 /*   By: ichimvis <ichimvis@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 00:00:00 by ichimvis          #+#    #+#             */
-/*   Updated: 2026/12/22 14:52:32 by ichimvis         ###   ########.fr       */
+/*   Updated: 2026/12/28 12:05:12 by ichimvis         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,15 @@ static void	run_program(t_program *program)
 	if (program->options.bench)
 		print_benchmark(program);
 }
+/*
+program->stats.supress_output = program->options.count_only;
+..
+if (program->options.count_only)
+{
+	write_number(1, program->stats.total);
+	write_text(1, "\n");
+}
+*/
 
 /**
  * @brief Run Push_swap, handle invalid input, and release stack memory.

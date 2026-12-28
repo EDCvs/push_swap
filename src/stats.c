@@ -6,7 +6,7 @@
 /*   By: ichimvis <ichimvis@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 00:00:00 by ichimvis          #+#    #+#             */
-/*   Updated: 2026/12/22 14:52:32 by ichimvis         ###   ########.fr       */
+/*   Updated: 2026/12/28 12:04:23 by ichimvis         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,9 @@ void	stats_init(t_stats *stats)
 		i++;
 	}
 }
+/*
+stats->suppress_output = 0;
+*/
 
 /**
  * @brief Add one emitted operation to its counter and the overall total.

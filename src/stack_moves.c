@@ -31,6 +31,10 @@ void	emit_operation(char *name, t_stack *context, int print)
 	write(1, name, length);
 	write(1, "\n", 1);
 }
+/*
+if (context->stats->suppress_output)
+	return ;
+*/
 
 /**
  * @brief Swap the top two nodes of a stack when at least two exist.

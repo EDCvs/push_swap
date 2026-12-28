@@ -143,90 +143,16 @@ flowchart TD
   G --> T
 ```
 
-  ## Code architecture
+## Code architecture
 
-  The flow above shows the order of work. This second diagram shows which functions call or support other functions, grouped
+  The flow above shows the order of work. This snapshot shows which functions call or support other functions, grouped
   by their source modules. The main entry and sorting dispatch live in
   [src/main.c](src/main.c) and [src/sort.c](src/sort.c); supporting modules cover
   [input parsing](src/parse_input.c), [stack operations](src/stack_moves.c), the
   [sorting strategies](src/sort_chunks.c), and [benchmark reporting](src/benchmark.c).
 
-  ```mermaid
-  flowchart LR
-    subgraph Main["Entry — src/main.c"]
-      main["main()"] --> start["start_program()"]
-      main --> run["run_program()"]
-    end
-
-    subgraph Input["Input — parse_input.c / parse.c"]
-      parse["parse_input()"] --> options["parse_option() / set_strategy()"]
-      parse --> argument["parse_argument()"]
-      argument --> number["parse_number()"]
-      argument --> duplicate["stack_has_value()"]
-      argument --> append["stack_add_back()"]
-      number --> sign["parse_sign()"]
-      number --> range["number_in_range()"]
-    end
-
-    subgraph Preparation["Preparation — stack_order.c / disorder.c / strategy.c"]
-      indexes["stack_set_indexes()"] --> disorder["measure_disorder()"]
-      disorder --> mistakes["count_mistakes()"]
-      disorder --> choose["select_strategy()"]
-    end
-
-    subgraph Dispatch["Dispatch — sort.c"]
-      dispatch["sort_stack()"]
-    end
-
-    subgraph Simple["Simple — sort_simple.c / sort_helpers.c"]
-      simple["sort_simple()"] --> minimum["bring_min_to_top()"]
-      minimum --> minPosition["find_min_position()"]
-    end
-
-    subgraph Medium["Medium — sort_chunks.c"]
-      medium["sort_medium()"] --> chunkWidth["get_chunk_size()"]
-      medium --> chunks["push_chunks_to_b()"]
-      medium --> maxBack["push_max_to_a()"]
-      chunks --> chunk["push_chunk()"]
-      chunk --> pushRank["push_index_to_b()"]
-    end
-
-    subgraph Complex["Complex — sort_radix.c"]
-      complex["sort_complex()"] --> bitCount["count_bits()"]
-      complex --> bitPass["sort_bit()"]
-    end
-
-    subgraph Operations["Operations — ops_*.c / stack_moves.c"]
-      wrappers["Operation wrappers<br/>op_pa(), op_pb(), op_ra(), op_rr(), ..."]
-      primitives["Stack primitives<br/>stack_push(), stack_rotate(),<br/>stack_reverse_rotate(), stack_swap()"]
-      emit["emit_operation()"]
-      wrappers --> primitives
-      wrappers --> emit
-    end
-
-    subgraph Reporting["Reporting — stats.c / benchmark.c / output.c"]
-      record["record_operation()"] --> operationIndex["operation_index()"]
-      bench["print_benchmark()"] --> reportCounts["print_counts()"]
-      reportCounts --> reportOne["print_count()"]
-      bench --> formatting["write_text() / write_number() /<br/>write_percentage()"]
-    end
-
-    start --> parse
-    start --> indexes
-    run --> disorder
-    run --> choose
-    run --> dispatch
-    run -. if --bench .-> bench
-    dispatch --> simple
-    dispatch --> medium
-    dispatch --> complex
-    simple --> wrappers
-    chunk --> wrappers
-    pushRank --> wrappers
-    maxBack --> wrappers
-    bitPass --> wrappers
-    emit --> record
-  ```
+  ![Code architecture](docs/code_architecture.png)
+source: [Git Diagram](https://gitdiagram.com/edcvs/push_swap)
 
 ## Algorithms and complexity
 
@@ -364,7 +290,7 @@ while the explicit flags force their named strategy.
 
 ### ichimvis
 
-- Designed the doubly linked-list stack representation and stack lifecycle functions.
+- Designed the linked-list stack representation and stack lifecycle functions.
 - Implemented argument parsing, integer validation, duplicate detection, and option handling.
 - Implemented stack operations and benchmark accounting.
 - Implemented rank preparation and disorder measurement.

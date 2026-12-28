@@ -6,7 +6,7 @@
 /*   By: ichimvis <ichimvis@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 00:00:00 by ichimvis          #+#    #+#             */
-/*   Updated: 2026/12/23 09:44:59 by ichimvis         ###   ########.fr       */
+/*   Updated: 2026/12/28 13:59:14 by ichimvis         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,15 @@ static int	parse_option(char *argument, t_options *options)
 	}
 	return (set_strategy(argument, options));
 }
+/*
+if (string_equal(argument, "--count-only"))
+{
+	if (options->count_only)
+		return (-1);
+	options->count_only = 1;
+	return (1);
+}
+*/
 
 /**
  * @brief Parse all strategy flags and integer arguments.
@@ -101,3 +110,6 @@ int	parse_input(int argc, char **argv, t_stack *stack, t_options *options)
 	}
 	return (0);
 }
+/*
+options->count_only = 0;
+*/

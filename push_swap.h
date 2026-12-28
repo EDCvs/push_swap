@@ -30,6 +30,9 @@ typedef struct s_stats
 	int				total;
 	int				counts[11];
 }					t_stats;
+/*
+int suppress_output;
+*/
 
 typedef struct s_options
 {
@@ -37,6 +40,9 @@ typedef struct s_options
 	int				strategy_set;
 	int				bench;
 }					t_options;
+/*
+int count_only;
+*/
 
 typedef struct s_node
 {
