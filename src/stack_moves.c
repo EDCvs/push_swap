@@ -34,6 +34,7 @@ void	emit_operation(char *name, t_stack *context, int print)
 /*
 if (context->stats->suppress_output)
 	return ;
+length = 0;
 */
 
 /**

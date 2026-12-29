@@ -6,7 +6,7 @@
 /*   By: ichimvis <ichimvis@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 00:00:00 by ichimvis          #+#    #+#             */
-/*   Updated: 2026/12/28 12:05:12 by ichimvis         ###   ########.fr       */
+/*   Updated: 2026/12/29 09:14:41 by ichimvis         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static void	run_program(t_program *program)
 }
 /*
 program->stats.supress_output = program->options.count_only;
-..
+sort_stack(&program->a, &program->b, program->selected);
 if (program->options.count_only)
 {
 	write_number(1, program->stats.total);

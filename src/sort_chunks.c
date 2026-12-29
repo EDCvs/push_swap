@@ -6,7 +6,7 @@
 /*   By: ichimvis <ichimvis@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 00:00:00 by ichimvis          #+#    #+#             */
-/*   Updated: 2026/12/22 14:52:32 by ichimvis         ###   ########.fr       */
+/*   Updated: 2026/12/29 09:14:02 by ichimvis         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,8 +96,7 @@ static int	get_chunk_size(int total)
 	int	chunk_size;
 
 	chunk_size = 1;
-	while (chunk_size < total / chunk_size
-		|| (chunk_size == total / chunk_size
+	while (chunk_size < total / chunk_size || (chunk_size == total / chunk_size
 			&& total % chunk_size != 0))
 		chunk_size++;
 	return (chunk_size);
